@@ -81,7 +81,7 @@ public class SpotV5Task {
     @Scheduled(cron = "11/13 * * * * ?")
     public  void netGrid2() {
         String site = "okex";
-        String baseCurrency = "DOT,BCH,LTC,OKB,XLM,AVAX,AAVE,NEAR,ONDO,UNI,GRAM,APT,PEPE,HYPE,XMU,XSPY,XQQQ";
+        String baseCurrency = "DOT,BCH,LTC,OKB,XLM,AVAX,AAVE,NEAR,ONDO,UNI,GRAM,APT,PEPE,HYPE,XMU,XSPY,XQQQ,XGOOGL";
         HttpResult<List<AccountInfo>> baseAccountResult = accountAPIService.getBalance(site, baseCurrency);
         log.info("base account:{}", JSON.toJSONString(baseAccountResult));
         Map<String, AccountDetail> balances = new HashMap<>();
@@ -112,6 +112,6 @@ public class SpotV5Task {
         spotService.netGrid("okex", "XMU-USDT", "0.02", 0.03, balances.get("XMU"));
         spotService.netGrid("okex", "XSPY-USDT", "0.03", 0.02, balances.get("XSPY"));
         spotService.netGrid("okex", "XQQQ-USDT", "0.03", 0.02, balances.get("XQQQ"));
-
+        spotService.netGrid("okex", "XGOOGL-USDT", "0.1", 0.02, balances.get("XGOOGL"));
     }
 }
